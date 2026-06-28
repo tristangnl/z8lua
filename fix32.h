@@ -231,6 +231,11 @@ struct fix32
     inline explicit operator size_t() const { return m_bits >> 16; }
     
 #endif
+#ifdef _NUMWORKS
+    inline explicit fix32(size_t x) : m_bits(int32_t(x << 16)) {}
+
+    inline fix32(int x) : m_bits(int(x << 16)) {}
+#endif
 
     static inline fix32 ldexp(fix32 x, int y)
     {
