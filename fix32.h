@@ -223,18 +223,13 @@ struct fix32
         return frombits((uint32_t(x.bits()) >> y) | (x.bits() << (32 - y)));
     }
 
-#ifdef _3DS
+#if defined(_3DS) || defined(_NUMWORKS)
     inline explicit fix32(size_t x) : m_bits(int32_t(x << 16)) {}
 
     inline fix32(int x)  : m_bits(int(x << 16)) {}
 
     inline explicit operator size_t() const { return m_bits >> 16; }
     
-#endif
-#ifdef _NUMWORKS
-    inline explicit fix32(size_t x) : m_bits(int32_t(x << 16)) {}
-
-    inline fix32(int x) : m_bits(int(x << 16)) {}
 #endif
 
     static inline fix32 ldexp(fix32 x, int y)
